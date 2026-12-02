@@ -14,6 +14,9 @@ jobs:
             matrix:
                 os: [ubuntu-latest, macos-latest]
                 nodejs_version: [18,20,24]
+                exclude:
+                    - os: macos-latest
+                      nodejs_version: 24 
         runs-on: ${{ matrix.os }}
         env:
             MONGO_USERNAME: ${{ secrets.MONGO_USERNAME }}
@@ -33,4 +36,9 @@ jobs:
 
             - name: run unit testing
               run: npm test
+
+            - name: Upload a Build Artifact
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                name: my-artifact
                 
