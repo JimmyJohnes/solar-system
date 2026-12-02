@@ -41,8 +41,8 @@ jobs:
               uses: actions/upload-artifact@v7.0.2
               with:
                 name: my-artifact
-                path: test-result.xml
-                
+                path: test-results.xml
+
     code-coverage:
         name: code-coverage
         needs:
