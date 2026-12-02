@@ -15,6 +15,10 @@ jobs:
                 os: [ubuntu-latest, macos-latest]
                 nodejs_version: [18,20,24]
         runs-on: ${{ matrix.os }}
+        env:
+            MONGO_USERNAME: ${{ secrets.MONGO_USERNAME }}
+            MONGO_URI: ${{ secrets.MONGO_URI }}
+            MONGO_PASSWORD: ${{ secrets.MONGO_PASSWORD }}
         steps:
             - name: Checkout
               uses: actions/checkout@v7.0.1
