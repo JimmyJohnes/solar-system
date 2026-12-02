@@ -49,11 +49,8 @@ jobs:
             - unit-testing
         strategy:
             matrix:
-                os: [ubuntu-latest, macos-latest]
-                nodejs_version: [18,20,24]
-                exclude:
-                    - os: macos-latest
-                      nodejs_version: 24 
+                os: [ubuntu-latest]
+                nodejs_version: [18]
         runs-on: ${{ matrix.os }}
         env:
             MONGO_USERNAME: ${{ secrets.MONGO_USERNAME }}
@@ -70,4 +67,13 @@ jobs:
             
             - name: npm install
               run: npm install
+            
+            - name: npm run coverage
+              run: npm run coverage
+            
+            - name: upload coverage results
+              uses: actions/upload-artifact@v7.0.2
+              with:
+                name: my-artifact
+                path: coverage.json 
                 
